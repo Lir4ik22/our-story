@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>13.01.2026</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#000;
+      --fg:#fff;
+      --muted:rgba(255,255,255,.7);
+      --accent:#ff6b81;
+      --accent2:#ff9aa7;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background: radial-gradient(1000px 600px at 50% 20%, rgba(255,107,129,.12), transparent 60%), #000;
+      color:#fff;
+      font-family:'Playfair Display', serif;
+    }
+
+    /* ---------- HERO ---------- */
+    .wrap{
+      min-height:100vh;
+      display:grid;
+      grid-template-rows:1fr auto;
+      padding:24px;
+    }
+    .hero{
+      display:grid;
+      place-items:center;
+      text-align:center;
+    }
+    .date{
+      font-size:clamp(56px,10vw,140px);
+      font-weight:600;
+      letter-spacing:.06em;
+      text-shadow:0 0 25px rgba(255,107,129,.25);
+      animation:fadeUp .9s ease forwards, heartbeat 2.4s ease-in-out infinite;
+      animation-delay:.1s,1.2s;
+      opacity:0;
+    }
+    @keyframes heartbeat{
+      0%,100%{transform:scale(1)}
+      6%{transform:scale(1.01)}
+      12%{transform:scale(1)}
+      18%{transform:scale(1.008)}
+      24%{transform:scale(1)}
+    }
+    .love{
+      margin-top:18px;
+      font-family:'Great Vibes', cursive;
+      font-size:clamp(26px,5vw,44px);
+      color:var(--accent);
+      opacity:0;
+      animation:fadeUp .9s ease forwards .3s;
+    }
+    .subtitle{
+      margin-top:10px;
+      font-size:14px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--muted);
+      opacity:0;
+      animation:fadeUp .9s ease forwards .5s;
+    }
+    @keyframes fadeUp{
+      to{opacity:1; transform:translateY(0)}
+      from{opacity:0; transform:translateY(12px)}
+    }
+
+    .bottom{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:20px;
+      opacity:0;
+      animation:fadeUp .9s ease forwards .7s;
+    }
+
+    .btn{
+      padding:12px 16px;
+      border-radius:14px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.15);
+      color:#fff;
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    .hint{
+      color:var(--muted);
+      text-decoration:none;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      font-size:13px;
+    }
+
+    /* ---------- TIMELINE ---------- */
+    .timeline{
+      min-height:100vh;
+      padding:80px 24px;
+    }
+    .timeline-title{
+      text-align:center;
+      font-size:clamp(28px,4vw,44px);
+      margin-bottom:80px;
+    }
+    .timeline-line{
+      max-width:900px;
+      margin:0 auto;
+      padding-left:30px;
+      position:relative;
+    }
+    .timeline-line::before{
+      content:"";
+      position:absolute;
+      left:8px;
+      top:0;
+      bottom:0;
+      width:2px;
+      background:linear-gradient(to bottom, transparent, var(--accent), transparent);
+    }
+    .timeline-item{
+      margin-bottom:80px;
+      opacity:0;
+      transform:translateY(30px);
+      transition:.8s;
+      position:relative;
+    }
+    .timeline-item.visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .dot{
+      width:16px;
+      height:16px;
+      background:var(--accent);
+      border-radius:50%;
+      position:absolute;
+      left:-2px;
+      top:8px;
+      box-shadow:0 0 15px rgba(255,107,129,.6);
+    }
+    .content{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:20px;
+      padding:22px 26px;
+    }
+    .content h3{
+      margin:0 0 12px;
+      color:var(--accent2);
+    }
+    .content p{
+      margin:0;
+      line-height:1.7;
+      color:rgba(255,255,255,.9);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="wrap" id="top">
+    <div class="hero">
+      <div>
+        <div class="date">13.01.2026</div>
+        <div class="love">мы — это дом</div>
+        <div class="subtitle">5 лет вместе • и это только начало</div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <button class="btn" id="songBtn">🎵 наша песня</button>
+      <a class="hint" href="#timeline">листай ↓</a>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="timeline" id="timeline">
+    <h2 class="timeline-title">Наша история</h2>
+
+    <div class="timeline-line">
+
+      <div class="timeline-item">
+        <span class="dot"></span>
+        <div class="content">
+          <h3>Начало</h3>
+          <p>
+            Мы знали друг друга с первого класса.<br>
+            Но именно в 9-м эта история стала нашей.<br><br>
+            Я признался тебе в любви в переписке ВК —
+            и с этого момента всё изменилось.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <span class="dot"></span>
+        <div class="content">
+          <h3>Первое «мы»</h3>
+          <p>
+            Мы были первыми друг у друга.<br><br>
+            Сначала мы скрывали это от всех.<br>
+            Я провожал тебя с тренировок,<br>
+            а в школе мы прятались для поцелуев.<br><br>
+            Тогда мир был маленьким —
+            и в нём были только мы.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <span class="dot"></span>
+        <div class="content">
+          <h3>Испытания</h3>
+          <p>
+            Мы ссорились — без этого никак.<br><br>
+            Нам не всегда хватало времени быть вместе.<br><br>
+            Но каждый раз наша любовь
+            оказывалась сильнее.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <span class="dot"></span>
+        <div class="content">
+          <h3>Рост</h3>
+          <p>
+            Мы росли и старались ради друг друга.<br><br>
+            Мы менялись не поодиночке,
+            а вместе.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <span class="dot"></span>
+        <div class="content">
+          <h3>Сегодня</h3>
+          <p>
+            Мы уже не школьники.<br>
+            Мы — осознанные люди,<br>
+            которые всё так же
+            выбирают друг друга.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    // timeline animation
+    const items = document.querySelectorAll('.timeline-item');
+    const observer = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('visible');
+      });
+    },{threshold:0.3});
+    items.forEach(i=>observer.observe(i));
+
+    // music
+    const audio = new Audio("song.mp3");
+    audio.loop = true;
+    const btn = document.getElementById("songBtn");
+    let playing = false;
+    btn.onclick = ()=>{
+      if(!playing){ audio.play(); playing=true; }
+      else{ audio.pause(); playing=false; }
+    };
+  </script>
+
+</body>
+</html>
